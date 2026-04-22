@@ -1,0 +1,5 @@
+method,ex_overall,delta_vs_P1,valid_sql_rate,ex_easy,ex_non_nested,ex_nested,h2h_A1_only,h2h_P1_only,h2h_A2_only,h2h_A3_only
+P1,0.78,0.0,1.0,0.8857,0.7111,0.75,,,,
+A1,0.78,0.0,1.0,0.8857,0.6889,0.8,1,1,,
+A2,0.75,-0.03,1.0,0.8571,0.6222,0.85,,5,2,
+A3,0.71,-0.07,1.0,0.8571,0.5556,0.8,,11,,4

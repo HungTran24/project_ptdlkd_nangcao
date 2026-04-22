@@ -1,0 +1,145 @@
+﻿Scanning data\benchmark_final\benchmark_final_v1.jsonl (100 rows)
+====================================================================================================
+
+Summary:
+  Total gold with ROUND(): 32 / 100
+  - COSMETIC: 26
+  - REQUIRED: 0
+  - AMBIGUOUS: 6
+
+====================================================================================================
+COSMETIC (26 rows)
+====================================================================================================
+
+T003  [EASY]  Doanh thu trung bình mỗi đơn?
+  ROUND call: ROUND(SUM(sales) * 1.0 / COUNT(DISTINCT order_id), 2)
+  gold_sql: SELECT ROUND(SUM(sales) * 1.0 / COUNT(DISTINCT order_id), 2) AS avg_order_value FROM orders;
+
+T012  [EASY]  Giá trung bình sản phẩm department Fitness?
+  ROUND call: ROUND(AVG(product_price), 2)
+  gold_sql: SELECT ROUND(AVG(product_price), 2) AS avg_price FROM products WHERE department_name = 'Fitness';
+
+T014  [EASY]  Discount trung bình trên toàn hệ thống?
+  ROUND call: ROUND(AVG(discount), 2)
+  gold_sql: SELECT ROUND(AVG(discount), 2) AS avg_discount FROM orders;
+
+T015  [EASY]  Số ngày giao hàng dự kiến trung bình?
+  ROUND call: ROUND(AVG(days_shipping_scheduled), 2)
+  gold_sql: SELECT ROUND(AVG(days_shipping_scheduled), 2) AS avg_sched FROM orders;
+
+T018  [EASY]  Trung bình mỗi ngày có bao nhiêu lượt view?
+  ROUND call: ROUND(1.0 * COUNT(*) / COUNT(DISTINCT access_date), 2)
+  gold_sql: SELECT ROUND(1.0 * COUNT(*) / COUNT(DISTINCT access_date), 2) AS avg_daily FROM access_logs;
+
+T023  [EASY]  Tỷ lệ giao trễ trên toàn hệ thống?
+  ROUND call: ROUND(100.0 * AVG(late_delivery_risk), 2)
+  gold_sql: SELECT ROUND(100.0 * AVG(late_delivery_risk), 2) AS late_pct FROM orders;
+
+T024  [EASY]  Trung bình mỗi user xem bao nhiêu trang?
+  ROUND call: ROUND(1.0 * COUNT(*) / COUNT(DISTINCT user_ip), 2)
+  gold_sql: SELECT ROUND(1.0 * COUNT(*) / COUNT(DISTINCT user_ip), 2) AS pages_per_user FROM access_logs;
+
+T033  [EASY]  Trung bình mỗi sản phẩm được xem bao nhiêu lần?
+  ROUND call: ROUND(1.0 * COUNT(*) / COUNT(DISTINCT product_id), 2)
+  gold_sql: SELECT ROUND(1.0 * COUNT(*) / COUNT(DISTINCT product_id), 2) AS avg_views FROM access_logs;
+
+T035  [EASY]  Profit ratio trung bình toàn hệ thống?
+  ROUND call: ROUND(AVG(profit_ratio), 4)
+  gold_sql: SELECT ROUND(AVG(profit_ratio), 4) AS avg_ratio FROM orders;
+
+T040  [NON_NESTED]  Tỷ lệ giao trễ theo thị trường?
+  ROUND call: ROUND(100.0 * AVG(late_delivery_risk), 2)
+  gold_sql: SELECT market, ROUND(100.0 * AVG(late_delivery_risk), 2) AS late_pct FROM orders GROUP BY market ORDER BY late_pct DESC;
+
+T044  [NON_NESTED]  Doanh thu trung bình theo thị trường?
+  ROUND call: ROUND(AVG(sales), 2)
+  gold_sql: SELECT market, ROUND(AVG(sales), 2) AS avg_rev FROM orders GROUP BY market ORDER BY avg_rev DESC;
+
+T046  [NON_NESTED]  Lượt view trung bình mỗi ngày theo tháng?
+  ROUND call: ROUND(1.0 * COUNT(*) / COUNT(DISTINCT access_date), 2)
+  gold_sql: SELECT access_month, ROUND(1.0 * COUNT(*) / COUNT(DISTINCT access_date), 2) AS avg_daily FROM access_logs GROUP BY access_month ORDER BY avg_daily DESC;
+
+T047  [NON_NESTED]  Top 5 quốc gia giao trễ nhiều nhất?
+  ROUND call: ROUND(100.0 * AVG(late_delivery_risk), 2)
+  gold_sql: SELECT order_country, ROUND(100.0 * AVG(late_delivery_risk), 2) AS late_pct FROM orders GROUP BY order_country ORDER BY late_pct DESC LIMIT 5;
+
+T049  [NON_NESTED]  Profit margin trung bình theo department?
+  ROUND call: ROUND(AVG(o.profit_ratio), 4)
+  gold_sql: SELECT p.department_name, ROUND(AVG(o.profit_ratio), 4) AS avg_margin FROM orders o JOIN products p ON o.product_id = p.product_id GROUP BY p.department_name ORDER BY avg_margin DESC;
+
+T053  [NON_NESTED]  Thời gian giao hàng TB theo shipping mode?
+  ROUND call: ROUND(AVG(days_shipping_real), 2)
+  gold_sql: SELECT shipping_mode, ROUND(AVG(days_shipping_real), 2) AS avg_days FROM orders GROUP BY shipping_mode ORDER BY avg_days DESC;
+
+T055  [NON_NESTED]  Top 5 category giá trung bình cao nhất?
+  ROUND call: ROUND(AVG(product_price), 2)
+  gold_sql: SELECT category_name, ROUND(AVG(product_price), 2) AS avg_price FROM products GROUP BY category_name ORDER BY avg_price DESC LIMIT 5;
+
+T058  [NON_NESTED]  Benefit trung bình theo thị trường?
+  ROUND call: ROUND(AVG(benefit), 2)
+  gold_sql: SELECT market, ROUND(AVG(benefit), 2) AS avg_benefit FROM orders GROUP BY market ORDER BY avg_benefit DESC;
+
+T060  [NON_NESTED]  Discount rate trung bình theo shipping mode?
+  ROUND call: ROUND(AVG(discount_rate), 4)
+  gold_sql: SELECT shipping_mode, ROUND(AVG(discount_rate), 4) AS avg_disc FROM orders GROUP BY shipping_mode ORDER BY avg_disc DESC;
+
+T067  [NON_NESTED]  Doanh thu trung bình theo phân khúc và thị trường?
+  ROUND call: ROUND(AVG(sales), 2)
+  gold_sql: SELECT customer_segment, market, ROUND(AVG(sales), 2) AS avg_sales FROM orders GROUP BY customer_segment, market ORDER BY customer_segment, avg_sales DESC;
+
+T070  [NON_NESTED]  Giá trung bình sản phẩm theo department?
+  ROUND call: ROUND(AVG(product_price), 2)
+  gold_sql: SELECT department_name, ROUND(AVG(product_price), 2) AS avg_price FROM products GROUP BY department_name ORDER BY avg_price DESC;
+
+T071  [NON_NESTED]  Tỷ lệ giao trễ theo phân khúc khách hàng?
+  ROUND call: ROUND(100.0 * AVG(late_delivery_risk), 2)
+  gold_sql: SELECT customer_segment, ROUND(100.0 * AVG(late_delivery_risk), 2) AS late_pct FROM orders GROUP BY customer_segment ORDER BY late_pct DESC;
+
+T075  [NON_NESTED]  Discount trung bình theo category?
+  ROUND call: ROUND(AVG(o.discount_rate), 4)
+  gold_sql: SELECT p.category_name, ROUND(AVG(o.discount_rate), 4) AS avg_disc FROM orders o JOIN products p ON o.product_id = p.product_id GROUP BY p.category_name ORDER BY avg_disc DESC;
+
+T085  [NON_NESTED]  Phân khúc nào có tỷ lệ hoàn thành cao nhất?
+  ROUND call: ROUND(100.0 * COUNT(DISTINCT CASE WHEN order_status = 'COMPLETE' THEN order_id END) / COUNT(DISTINCT order_id), 2)
+  gold_sql: SELECT customer_segment, ROUND(100.0 * COUNT(DISTINCT CASE WHEN order_status = 'COMPLETE' THEN order_id END) / COUNT(DISTINCT order_id), 2) AS complete_pct FROM orders GROUP BY customer_segment ORDER BY complete_pct DESC;
+
+T089  [NON_NESTED]  Thị trường nào có chênh lệch giao hàng thực tế vs dự kiến lớn nhất?
+  ROUND call: ROUND(AVG(days_shipping_real - days_shipping_scheduled), 2)
+  gold_sql: SELECT market, ROUND(AVG(days_shipping_real - days_shipping_scheduled), 2) AS avg_delay FROM orders GROUP BY market ORDER BY avg_delay DESC LIMIT 1;
+
+T097  [NESTED]  Department nào có profit margin cao hơn trung bình?
+  ROUND call: ROUND(AVG(o.profit_ratio), 4)
+  gold_sql: SELECT department_name, avg_margin FROM (SELECT p.department_name, ROUND(AVG(o.profit_ratio), 4) AS avg_margin FROM orders o JOIN products p ON o.product_id = p.product_id GROUP BY p.department_name) WHERE avg_margin > (SELECT AVG(profit_ratio) FROM orders) ORDER BY avg_margin DESC;
+
+T100  [NON_NESTED]  Tỷ lệ hoàn thành đơn theo phương thức thanh toán?
+  ROUND call: ROUND(100.0 * COUNT(DISTINCT CASE WHEN order_status = 'COMPLETE' THEN order_id END) / COUNT(DISTINCT order_id), 2)
+  gold_sql: SELECT payment_type, ROUND(100.0 * COUNT(DISTINCT CASE WHEN order_status = 'COMPLETE' THEN order_id END) / COUNT(DISTINCT order_id), 2) AS complete_pct FROM orders GROUP BY payment_type ORDER BY complete_pct DESC;
+
+====================================================================================================
+AMBIGUOUS (6 rows)
+====================================================================================================
+
+T076  [NESTED]  Tỷ lệ % đơn hàng theo phương thức thanh toán?
+  ROUND call: ROUND(100.0 * COUNT(DISTINCT order_id) / (SELECT COUNT(DISTINCT order_id) FROM orders), 2)
+  gold_sql: SELECT payment_type, COUNT(DISTINCT order_id) AS cnt, ROUND(100.0 * COUNT(DISTINCT order_id) / (SELECT COUNT(DISTINCT order_id) FROM orders), 2) AS pct FROM orders GROUP BY payment_type ORDER BY pct DESC;
+
+T079  [NESTED]  Tỷ lệ doanh thu mỗi category so với tổng?
+  ROUND call: ROUND(100.0 * SUM(o.sales) / (SELECT SUM(sales) FROM orders), 2)
+  gold_sql: SELECT p.category_name, SUM(o.sales) AS revenue, ROUND(100.0 * SUM(o.sales) / (SELECT SUM(sales) FROM orders), 2) AS pct FROM orders o JOIN products p ON o.product_id = p.product_id GROUP BY p.category_name ORDER BY pct DESC;
+
+T081  [NESTED]  Tỷ lệ % views theo department?
+  ROUND call: ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM access_logs), 2)
+  gold_sql: SELECT p.department_name, COUNT(*) AS views, ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM access_logs), 2) AS pct FROM access_logs a JOIN products p ON a.product_id = p.product_id GROUP BY p.department_name ORDER BY pct DESC;
+
+T086  [NESTED]  Tỷ lệ % doanh thu theo shipping mode?
+  ROUND call: ROUND(100.0 * SUM(sales) / (SELECT SUM(sales) FROM orders), 2)
+  gold_sql: SELECT shipping_mode, SUM(sales) AS revenue, ROUND(100.0 * SUM(sales) / (SELECT SUM(sales) FROM orders), 2) AS pct FROM orders GROUP BY shipping_mode ORDER BY pct DESC;
+
+T090  [NESTED]  Tỷ lệ % đơn hàng theo phân khúc?
+  ROUND call: ROUND(100.0 * COUNT(DISTINCT order_id) / (SELECT COUNT(DISTINCT order_id) FROM orders), 2)
+  gold_sql: SELECT customer_segment, COUNT(DISTINCT order_id) AS cnt, ROUND(100.0 * COUNT(DISTINCT order_id) / (SELECT COUNT(DISTINCT order_id) FROM orders), 2) AS pct FROM orders GROUP BY customer_segment ORDER BY pct DESC;
+
+T096  [NESTED]  Tỷ lệ % đơn hàng mỗi thị trường?
+  ROUND call: ROUND(100.0 * COUNT(DISTINCT order_id) / (SELECT COUNT(DISTINCT order_id) FROM orders), 2)
+  gold_sql: SELECT market, COUNT(DISTINCT order_id) AS cnt, ROUND(100.0 * COUNT(DISTINCT order_id) / (SELECT COUNT(DISTINCT order_id) FROM orders), 2) AS pct FROM orders GROUP BY market ORDER BY pct DESC;
+

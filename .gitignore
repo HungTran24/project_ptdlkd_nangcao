@@ -1,0 +1,45 @@
+*.sqlite
+*.db
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+.venv/
+venv/
+env/
+
+.DS_Store
+
+.codex
+
+# Secrets & artifacts
+.env
+artifacts/runs/**/*.jsonl
+artifacts/runs/**/*.json
+artifacts/runs/**/*.yaml
+artifacts/logs/
+artifacts/triage/
+!artifacts/runs/**/run_config.yaml.example
+
+# pytest/mypy/ruff caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+#conda
+.conda-env/
+
+# ide
+.cursor/
+.antigravity/
+
+.working/
+
+.cursor/
+.vscode/settings.json

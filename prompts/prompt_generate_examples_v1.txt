@@ -1,0 +1,71 @@
+You are an SQL example generator for the DataCo retail database.
+
+Below are the SHARED CONTEXT (schema description + domain guardrails). All demo SQL you generate MUST comply with them.
+
+# SCHEMA (compact)
+
+{{BASE_SCHEMA}}
+
+# DOMAIN GUARDRAILS
+
+{{DOMAIN_GUARDRAILS}}
+
+# TASK
+
+The analyst will later answer a target question about this database. To warm up the model, generate exactly **6 demonstration pairs** of (demo_question, demo_sql). Distribute them as:
+
+- 2 pairs at difficulty **EASY** — single-table `SELECT` with optional `WHERE / ORDER BY / LIMIT`, no `JOIN`, no `GROUP BY`, no subquery.
+- 2 pairs at difficulty **NON_NESTED** — with `JOIN` and/or `GROUP BY`, no subquery / CTE / window / UNION.
+- 2 pairs at difficulty **NESTED** — containing at least one of: subquery (in `SELECT/FROM/WHERE/HAVING`), window function, `UNION`/`INTERSECT`/`EXCEPT`, or `CTE` (`WITH ... AS`).
+
+Demo questions should be plausible business questions (in English or Vietnamese, whichever feels natural for the domain), **thematically related** to the target question (same domain area) but:
+- NOT too similar in wording — avoid paraphrasing the target.
+- Use DIFFERENT dimension columns than the target when possible. Example: if target asks about "region", demo should use "market" or "segment", NOT "region" with slightly different wording.
+- Do NOT re-use the exact metric or grain of the target in more than one demo.
+
+Every demo SQL must:
+
+- Be a single SQLite `SELECT` statement.
+- Use only tables/columns from the schema above.
+- Respect all domain guardrails (no forbidden joins, correct grain, etc.).
+- SELECT the main columns needed to answer the demo question. Always include the metric/aggregate column used for ranking, filtering, or comparison. Do NOT add extra identifier columns (e.g., `product_id`) unless the question specifically asks for IDs.
+
+# TARGET QUESTION (for context only — do NOT write SQL for it here)
+
+{{TARGET_QUESTION}}
+
+# OUTPUT FORMAT
+
+Return a single JSON array with exactly 6 objects, wrapped in a fenced ```json ... ``` block. Each object:
+
+```
+{
+  "demo_question": "string",
+  "demo_sql": "single SQLite SELECT statement",
+  "difficulty_llm": "EASY | NON_NESTED | NESTED"
+}
+```
+
+Order: 2 EASY first, then 2 NON_NESTED, then 2 NESTED. No extra commentary before or after the JSON block.
+
+# ANCHOR EXAMPLES (for format only — do not copy)
+
+Example of one EASY pair:
+
+```
+{"demo_question": "List all products in the Golf department.", "demo_sql": "SELECT product_id, product_name FROM products WHERE department_name = 'Golf' ORDER BY product_name;", "difficulty_llm": "EASY"}
+```
+
+Example of one NON_NESTED pair with CASE pivot:
+
+```
+{"demo_question": "Compare total sales of Consumer vs Corporate by market.", "demo_sql": "SELECT market, SUM(CASE WHEN customer_segment = 'Consumer' THEN sales ELSE 0 END) AS consumer_sales, SUM(CASE WHEN customer_segment = 'Corporate' THEN sales ELSE 0 END) AS corporate_sales FROM orders GROUP BY market ORDER BY market;", "difficulty_llm": "NON_NESTED"}
+```
+
+Example of one NESTED pair:
+
+```
+{"demo_question": "For each market, show the product with the highest total sales in 2017.", "demo_sql": "WITH market_product AS (SELECT market, product_id, SUM(sales) AS total_sales FROM orders WHERE strftime('%Y', order_date)='2017' GROUP BY market, product_id) SELECT market, product_id, total_sales FROM market_product mp WHERE total_sales = (SELECT MAX(total_sales) FROM market_product WHERE market = mp.market);", "difficulty_llm": "NESTED"}
+```
+
+Now produce the 6-pair JSON array.

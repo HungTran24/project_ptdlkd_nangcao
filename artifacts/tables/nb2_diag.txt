@@ -1,0 +1,410 @@
+﻿====================================================================================================
+D03  [EASY]  Giá trung bình toàn catalog sản phẩm?
+  sql_pattern: AGG
+----------------------------------------------------------------------------------------------------
+GOLD SQL:
+  SELECT ROUND(AVG(product_price), 2) AS avg_catalog_price FROM products;
+GOLD cols: ['avg_catalog_price']
+GOLD rows (1 total):
+  row[0]: (166.41,)
+
+--- B0 ---
+PRED SQL:
+  SELECT AVG(product_price) AS avg_price
+  FROM products
+PRED cols: ['avg_price']
+PRED rows (1 total):
+  row[0]: (166.4129663030593,)
+VERDICT: MISMATCH ✗  (order_sensitive=False)
+HINTS: first_row[0]: pred=166.4129663030593 vs gold=166.41
+
+--- B1 ---
+PRED SQL:
+  SELECT AVG(product_price) AS avg_price
+  FROM products
+PRED cols: ['avg_price']
+PRED rows (1 total):
+  row[0]: (166.4129663030593,)
+VERDICT: MISMATCH ✗  (order_sensitive=False)
+HINTS: first_row[0]: pred=166.4129663030593 vs gold=166.41
+
+--- P1 ---
+PRED SQL:
+  SELECT AVG(product_price) AS avg_price
+  FROM products
+PRED cols: ['avg_price']
+PRED rows (1 total):
+  row[0]: (166.4129663030593,)
+VERDICT: MISMATCH ✗  (order_sensitive=False)
+HINTS: first_row[0]: pred=166.4129663030593 vs gold=166.41
+
+====================================================================================================
+D04  [EASY]  Số ngày giao hàng thực tế trung bình?
+  sql_pattern: AGG
+----------------------------------------------------------------------------------------------------
+GOLD SQL:
+  SELECT ROUND(AVG(days_shipping_real), 2) AS avg_real_days FROM orders;
+GOLD cols: ['avg_real_days']
+GOLD rows (1 total):
+  row[0]: (3.5,)
+
+--- B0 ---
+PRED SQL:
+  SELECT AVG(days_shipping_real) AS avg_actual_shipping_days
+  FROM orders
+PRED cols: ['avg_actual_shipping_days']
+PRED rows (1 total):
+  row[0]: (3.4976539865609713,)
+VERDICT: MISMATCH ✗  (order_sensitive=False)
+HINTS: first_row[0]: pred=3.4976539865609713 vs gold=3.5
+
+--- B1 ---
+PRED SQL:
+  SELECT AVG(days_shipping_real) AS avg_days_shipping_real
+  FROM orders
+PRED cols: ['avg_days_shipping_real']
+PRED rows (1 total):
+  row[0]: (3.4976539865609713,)
+VERDICT: MISMATCH ✗  (order_sensitive=False)
+HINTS: first_row[0]: pred=3.4976539865609713 vs gold=3.5
+
+--- P1 ---
+PRED SQL:
+  SELECT AVG(days_shipping_real) AS avg_actual_shipping_days
+  FROM orders
+PRED cols: ['avg_actual_shipping_days']
+PRED rows (1 total):
+  row[0]: (3.4976539865609713,)
+VERDICT: MISMATCH ✗  (order_sensitive=False)
+HINTS: first_row[0]: pred=3.4976539865609713 vs gold=3.5
+
+====================================================================================================
+D06  [NON_NESTED]  Tổng benefit theo phương thức vận chuyển và phân khúc khách hàng?
+  sql_pattern: GROUP_MULTI_SUM
+----------------------------------------------------------------------------------------------------
+GOLD SQL:
+  SELECT shipping_mode, customer_segment, ROUND(SUM(benefit), 2) AS total_benefit FROM orders GROUP BY shipping_mode, customer_segment ORDER BY shipping_mode, total_benefit DESC;
+GOLD cols: ['shipping_mode', 'customer_segment', 'total_benefit']
+GOLD rows (12 total):
+  row[0]: ('First Class', 'Consumer', 357432.8)
+  row[1]: ('First Class', 'Corporate', 172534.03)
+  row[2]: ('First Class', 'Home Office', 113155.09)
+  row[3]: ('Same Day', 'Consumer', 103386.89)
+  row[4]: ('Same Day', 'Corporate', 63988.66)
+  ... (7 more rows)
+
+--- B0 ---
+PRED SQL:
+  SELECT
+      o.shipping_mode,
+      o.customer_segment,
+      SUM(o.benefit) AS total_benefit
+  FROM orders AS o
+  GROUP BY o.shipping_mode, o.customer_segment
+  ORDER BY total_benefit DESC
+PRED cols: ['shipping_mode', 'customer_segment', 'total_benefit']
+PRED rows (12 total):
+  row[0]: ('Standard Class', 'Consumer', 1224110.441295321)
+  row[1]: ('Standard Class', 'Corporate', 730936.341171275)
+  row[2]: ('Standard Class', 'Home Office', 415407.670337369)
+  row[3]: ('Second Class', 'Consumer', 388557.540002244)
+  row[4]: ('First Class', 'Consumer', 357432.800049845)
+  ... (7 more rows)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: first_row[0]: pred='Standard Class' vs gold='First Class'; first_row[2]: pred=1224110.441295321 vs gold=357432.8
+
+--- B1 ---
+PRED SQL:
+  SELECT
+      o.shipping_mode,
+      o.customer_segment,
+      SUM(o.benefit) AS total_benefit
+  FROM orders o
+  GROUP BY o.shipping_mode, o.customer_segment
+PRED cols: ['shipping_mode', 'customer_segment', 'total_benefit']
+PRED rows (12 total):
+  row[0]: ('First Class', 'Consumer', 357432.800049845)
+  row[1]: ('First Class', 'Corporate', 172534.030416383)
+  row[2]: ('First Class', 'Home Office', 113155.090272833)
+  row[3]: ('Same Day', 'Consumer', 103386.890566116)
+  row[4]: ('Same Day', 'Corporate', 63988.659795928)
+  ... (7 more rows)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: first_row[2]: pred=357432.800049845 vs gold=357432.8
+
+--- P1 ---
+PRED SQL:
+  SELECT
+      shipping_mode,
+      customer_segment,
+      SUM(benefit) AS total_benefit
+  FROM orders
+  GROUP BY shipping_mode, customer_segment
+PRED cols: ['shipping_mode', 'customer_segment', 'total_benefit']
+PRED rows (12 total):
+  row[0]: ('First Class', 'Consumer', 357432.800049845)
+  row[1]: ('First Class', 'Corporate', 172534.030416383)
+  row[2]: ('First Class', 'Home Office', 113155.090272833)
+  row[3]: ('Same Day', 'Consumer', 103386.890566116)
+  row[4]: ('Same Day', 'Corporate', 63988.659795928)
+  ... (7 more rows)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: first_row[2]: pred=357432.800049845 vs gold=357432.8
+
+====================================================================================================
+D08  [NESTED]  Thị trường nào có số khách hàng unique cao hơn mức trung bình của các thị trường?
+  sql_pattern: HAVING_SUBQUERY
+----------------------------------------------------------------------------------------------------
+GOLD SQL:
+  SELECT market, COUNT(DISTINCT customer_id) AS customers FROM orders GROUP BY market HAVING customers > (SELECT AVG(mc) FROM (SELECT COUNT(DISTINCT customer_id) AS mc FROM orders GROUP BY market)) ORDER BY customers DESC;
+GOLD cols: ['market', 'customers']
+GOLD rows (3 total):
+  row[0]: ('Pacific Asia', 13267)
+  row[1]: ('Europe', 11657)
+  row[2]: ('LATAM', 9325)
+
+--- B0 ---
+PRED SQL:
+  SELECT
+      o.market,
+      COUNT(DISTINCT o.customer_id) AS unique_customers
+  FROM orders AS o
+  GROUP BY o.market
+  HAVING COUNT(DISTINCT o.customer_id) > (
+      SELECT AVG(market_cust_cnt)
+      FROM (
+          SELECT COUNT(DISTINCT customer_id) AS market_cust_cnt
+          FROM orders
+          GROUP BY market
+      )
+  )
+PRED cols: ['market', 'unique_customers']
+PRED rows (3 total):
+  row[0]: ('Europe', 11657)
+  row[1]: ('LATAM', 9325)
+  row[2]: ('Pacific Asia', 13267)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: first_row[0]: pred='Europe' vs gold='Pacific Asia'; first_row[1]: pred=11657 vs gold=13267
+
+--- B1 ---
+PRED SQL:
+  SELECT market
+  FROM (
+      SELECT market, COUNT(DISTINCT customer_id) AS uniq_customers
+      FROM orders
+      GROUP BY market
+  ) AS m
+  WHERE uniq_customers > (
+      SELECT AVG(uniq_customers)
+      FROM (
+          SELECT market, COUNT(DISTINCT customer_id) AS uniq_customers
+          FROM orders
+          GROUP BY market
+      )
+  )
+PRED cols: ['market']
+PRED rows (3 total):
+  row[0]: ('Europe',)
+  row[1]: ('LATAM',)
+  row[2]: ('Pacific Asia',)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: col_count differs (1 vs 2)
+
+--- P1 ---
+PRED SQL:
+  SELECT market
+  FROM (
+      SELECT market, COUNT(DISTINCT customer_id) AS uniq_cust
+      FROM orders
+      GROUP BY market
+  ) AS m
+  WHERE uniq_cust > (
+      SELECT AVG(cnt)
+      FROM (
+          SELECT COUNT(DISTINCT customer_id) AS cnt
+          FROM orders
+          GROUP BY market
+      )
+  )
+PRED cols: ['market']
+PRED rows (3 total):
+  row[0]: ('Europe',)
+  row[1]: ('LATAM',)
+  row[2]: ('Pacific Asia',)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: col_count differs (1 vs 2)
+
+====================================================================================================
+D09  [NESTED]  Tháng nào trong năm 2017 có doanh thu tăng so với tháng liền trước?
+  sql_pattern: LAG_WINDOW
+----------------------------------------------------------------------------------------------------
+GOLD SQL:
+  SELECT ym, rev, prev_rev FROM (SELECT ym, rev, LAG(rev) OVER (ORDER BY ym) AS prev_rev FROM (SELECT SUBSTR(order_date, 1, 7) AS ym, SUM(sales) AS rev FROM orders WHERE SUBSTR(order_date, 1, 4) = '2017' GROUP BY ym)) WHERE prev_rev IS NOT NULL AND rev > prev_rev ORDER BY ym;
+GOLD cols: ['ym', 'rev', 'prev_rev']
+GOLD rows (5 total):
+  row[0]: ('2017-03', 1048004.781065341, 992534.898790352)
+  row[1]: ('2017-05', 1105485.32189609, 1038321.620870051)
+  row[2]: ('2017-07', 1104373.36097925, 1032086.4903108199)
+  row[3]: ('2017-08', 1109337.17125681, 1104373.36097925)
+  row[4]: ('2017-09', 1143775.10762319, 1109337.17125681)
+
+--- B0 ---
+PRED SQL:
+  WITH monthly AS (
+      SELECT strftime('%Y-%m', order_date) AS month,
+             SUM(sales) AS revenue
+      FROM orders
+      WHERE strftime('%Y', order_date) = '2017'
+      GROUP BY month
+  )
+  SELECT month
+  FROM (
+      SELECT month,
+             revenue,
+             LAG(revenue) OVER (ORDER BY month) AS prev_rev
+      FROM monthly
+  ) m
+  WHERE revenue > prev_rev
+PRED cols: ['month']
+PRED rows (5 total):
+  row[0]: ('2017-03',)
+  row[1]: ('2017-05',)
+  row[2]: ('2017-07',)
+  row[3]: ('2017-08',)
+  row[4]: ('2017-09',)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: col_count differs (1 vs 3)
+
+--- B1 ---
+PRED SQL:
+  WITH monthly AS (
+      SELECT strftime('%Y-%m', order_date) AS ym,
+             SUM(sales) AS revenue
+      FROM orders
+      WHERE strftime('%Y', order_date) = '2017'
+      GROUP BY ym
+  )
+  SELECT ym
+  FROM (
+      SELECT ym,
+             revenue,
+             LAG(revenue) OVER (ORDER BY ym) AS prev_rev
+      FROM monthly
+  ) 
+  WHERE prev_rev IS NOT NULL
+    AND revenue > prev_rev
+PRED cols: ['ym']
+PRED rows (5 total):
+  row[0]: ('2017-03',)
+  row[1]: ('2017-05',)
+  row[2]: ('2017-07',)
+  row[3]: ('2017-08',)
+  row[4]: ('2017-09',)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: col_count differs (1 vs 3)
+
+--- P1 ---
+PRED SQL:
+  WITH monthly AS (
+      SELECT strftime('%Y-%m', order_date) AS ym,
+             SUM(sales) AS month_sales
+      FROM orders
+      WHERE strftime('%Y', order_date) = '2017'
+      GROUP BY ym
+  )
+  SELECT ym
+  FROM (
+      SELECT ym,
+             month_sales,
+             LAG(month_sales) OVER (ORDER BY ym) AS prev_sales
+      FROM monthly
+  )
+  WHERE prev_sales IS NOT NULL
+    AND month_sales > prev_sales
+  ORDER BY ym
+PRED cols: ['ym']
+PRED rows (5 total):
+  row[0]: ('2017-03',)
+  row[1]: ('2017-05',)
+  row[2]: ('2017-07',)
+  row[3]: ('2017-08',)
+  row[4]: ('2017-09',)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: col_count differs (1 vs 3)
+
+====================================================================================================
+D10  [NESTED]  Category nào chưa từng có đơn hàng bị SUSPECTED_FRAUD?
+  sql_pattern: NOT_EXISTS
+----------------------------------------------------------------------------------------------------
+GOLD SQL:
+  SELECT DISTINCT p.category_name FROM products p WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.product_id = p.product_id AND o.order_status = 'SUSPECTED_FRAUD') ORDER BY p.category_name;
+GOLD cols: ['category_name']
+GOLD rows (12 total):
+  row[0]: ('As Seen on  TV!',)
+  row[1]: ('Basketball',)
+  row[2]: ('Cleats',)
+  row[3]: ('Fitness Accessories',)
+  row[4]: ('Golf Bags & Carts',)
+  ... (7 more rows)
+
+--- B0 ---
+PRED SQL:
+  SELECT DISTINCT p.category_name
+  FROM products p
+  WHERE NOT EXISTS (
+      SELECT 1
+      FROM orders o
+      WHERE o.product_id = p.product_id
+        AND o.order_status = 'SUSPECTED_FRAUD'
+  )
+PRED cols: ['category_name']
+PRED rows (12 total):
+  row[0]: ('Basketball',)
+  row[1]: ('As Seen on  TV!',)
+  row[2]: ('Strength Training',)
+  row[3]: ('Cleats',)
+  row[4]: ('Trade-In',)
+  ... (7 more rows)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: first_row[0]: pred='Basketball' vs gold='As Seen on  TV!'
+
+--- B1 ---
+PRED SQL:
+  SELECT DISTINCT p.category_name
+  FROM products p
+  WHERE NOT EXISTS (
+      SELECT 1
+      FROM orders o
+      JOIN products p2 ON o.product_id = p2.product_id
+      WHERE p2.category_name = p.category_name
+        AND o.order_status = 'SUSPECTED_FRAUD'
+  )
+PRED cols: ['category_name']
+PRED rows (2 total):
+  row[0]: ('As Seen on  TV!',)
+  row[1]: ('Golf Bags & Carts',)
+VERDICT: MISMATCH ✗  (order_sensitive=True)
+HINTS: row_count differs (2 vs 12)
+
+--- P1 ---
+PRED SQL:
+  SELECT DISTINCT p.category_name
+  FROM products p
+  WHERE NOT EXISTS (
+      SELECT 1
+      FROM orders o
+      WHERE o.product_id = p.product_id
+        AND o.order_status = 'SUSPECTED_FRAUD'
+  )
+  ORDER BY p.category_name
+PRED cols: ['category_name']
+PRED rows (12 total):
+  row[0]: ('As Seen on  TV!',)
+  row[1]: ('Basketball',)
+  row[2]: ('Cleats',)
+  row[3]: ('Fitness Accessories',)
+  row[4]: ('Golf Bags & Carts',)
+  ... (7 more rows)
+VERDICT: MATCH ✓  (order_sensitive=True)
+
+

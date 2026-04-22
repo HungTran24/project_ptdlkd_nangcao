@@ -1,0 +1,126 @@
+{
+  "benchmark": "C:\\Users\\Hung\\workspace\\thac_si_vault\\IS6404.CH201-Phân tích dữ liệu kinh doanh nâng cao\\code\\project\\data\\benchmark_final\\benchmark_final_v1.jsonl",
+  "n_questions": 100,
+  "methods": {
+    "B0": {
+      "run_dir": "20260417T181656Z",
+      "n_total": 100,
+      "n_correct": 70,
+      "ex": 0.7,
+      "valid_rate": 0.99,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 30,
+          "ex": 0.8571428571428571
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 11,
+          "ex": 0.55
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 29,
+          "ex": 0.6444444444444445
+        }
+      }
+    },
+    "B1": {
+      "run_dir": "20260417T181931Z",
+      "n_total": 100,
+      "n_correct": 66,
+      "ex": 0.66,
+      "valid_rate": 0.99,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 30,
+          "ex": 0.8571428571428571
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 8,
+          "ex": 0.4
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 28,
+          "ex": 0.6222222222222222
+        }
+      }
+    },
+    "P1": {
+      "run_dir": "20260417T182206Z",
+      "n_total": 100,
+      "n_correct": 67,
+      "ex": 0.67,
+      "valid_rate": 1.0,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 30,
+          "ex": 0.8571428571428571
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 10,
+          "ex": 0.5
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 27,
+          "ex": 0.6
+        }
+      }
+    },
+    "A1": {
+      "run_dir": "20260417T183846Z",
+      "n_total": 100,
+      "n_correct": 70,
+      "ex": 0.7,
+      "valid_rate": 1.0,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 30,
+          "ex": 0.8571428571428571
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 12,
+          "ex": 0.6
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 28,
+          "ex": 0.6222222222222222
+        }
+      }
+    },
+    "A2": {
+      "run_dir": "20260417T185134Z",
+      "n_total": 100,
+      "n_correct": 68,
+      "ex": 0.68,
+      "valid_rate": 1.0,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 30,
+          "ex": 0.8571428571428571
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 11,
+          "ex": 0.55
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 27,
+          "ex": 0.6
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "timestamp_utc": "2026-04-18T11:05:33Z",
+  "git_commit": "a08391d981aba040aec6a201ede4bb2f83132cff",
+  "model": {
+    "provider": "groq",
+    "name": "openai/gpt-oss-120b",
+    "rpm_limit": 30,
+    "tpm_limit": 8000,
+    "tpd_limit": 200000,
+    "context_window": 131072,
+    "price_usd_per_m_in": 0.15,
+    "price_usd_per_m_out": 0.6
+  },
+  "sampling": {
+    "seed": 42,
+    "temperature_final": 0.0,
+    "temperature_generate": 0.7,
+    "top_p": 1.0,
+    "max_tokens_final": 1536,
+    "max_tokens_generate": 2048
+  },
+  "benchmark": {
+    "path": "data\\benchmark_final\\benchmark_final_v1.jsonl",
+    "sha256_16": "ac54c14f9ea06ef4",
+    "n_test": 100,
+    "difficulty_mix": {
+      "EASY": 35,
+      "NESTED": 20,
+      "NON_NESTED": 45
+    }
+  },
+  "runs": {
+    "B0": "artifacts\\runs\\main\\B0\\20260418T095737Z",
+    "B1": "artifacts\\runs\\main\\B1\\20260418T100129Z",
+    "P1": "artifacts\\runs\\main\\P1\\20260418T100534Z",
+    "A1": "artifacts\\runs\\main\\A1\\20260418T102355Z",
+    "A2": "artifacts\\runs\\main\\A2\\20260418T102807Z",
+    "A3": "artifacts\\runs\\main\\A3\\20260418T103757Z"
+  },
+  "metrics": {
+    "B0": {
+      "method": "B0",
+      "n_total": 100,
+      "ex": 0.74,
+      "valid_sql_rate": 1.0,
+      "n_correct": 74,
+      "n_valid": 100,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 31,
+          "ex": 0.8857142857142857
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 16,
+          "ex": 0.8
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 27,
+          "ex": 0.6
+        }
+      }
+    },
+    "B1": {
+      "method": "B1",
+      "n_total": 100,
+      "ex": 0.75,
+      "valid_sql_rate": 1.0,
+      "n_correct": 75,
+      "n_valid": 100,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 32,
+          "ex": 0.9142857142857143
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 16,
+          "ex": 0.8
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 27,
+          "ex": 0.6
+        }
+      }
+    },
+    "P1": {
+      "method": "P1",
+      "n_total": 100,
+      "ex": 0.78,
+      "valid_sql_rate": 1.0,
+      "n_correct": 78,
+      "n_valid": 100,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 31,
+          "ex": 0.8857142857142857
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 15,
+          "ex": 0.75
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 32,
+          "ex": 0.7111111111111111
+        }
+      }
+    },
+    "A1": {
+      "method": "A1",
+      "n_total": 100,
+      "ex": 0.78,
+      "valid_sql_rate": 1.0,
+      "n_correct": 78,
+      "n_valid": 100,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 31,
+          "ex": 0.8857142857142857
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 16,
+          "ex": 0.8
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 31,
+          "ex": 0.6888888888888889
+        }
+      }
+    },
+    "A2": {
+      "method": "A2",
+      "n_total": 100,
+      "ex": 0.75,
+      "valid_sql_rate": 1.0,
+      "n_correct": 75,
+      "n_valid": 100,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 30,
+          "ex": 0.8571428571428571
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 17,
+          "ex": 0.85
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 28,
+          "ex": 0.6222222222222222
+        }
+      }
+    },
+    "A3": {
+      "method": "A3",
+      "n_total": 100,
+      "ex": 0.71,
+      "valid_sql_rate": 1.0,
+      "n_correct": 71,
+      "n_valid": 100,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 35,
+          "correct": 30,
+          "ex": 0.8571428571428571
+        },
+        "NESTED": {
+          "n": 20,
+          "correct": 16,
+          "ex": 0.8
+        },
+        "NON_NESTED": {
+          "n": 45,
+          "correct": 25,
+          "ex": 0.5555555555555556
+        }
+      }
+    }
+  }
+}

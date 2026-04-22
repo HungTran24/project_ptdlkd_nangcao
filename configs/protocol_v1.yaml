@@ -1,0 +1,79 @@
+# Protocol v1 - Generated-and-Filtered Few-Shot Text-to-SQL
+
+version: "v1"
+
+model:
+  provider: "groq"
+  name: "openai/gpt-oss-120b"
+  # Developer tier limits (hard ceiling - per Groq console)
+  rpm_limit: 30
+  tpm_limit: 8000
+  tpd_limit: 200000
+  context_window: 131072
+  price_usd_per_m_in: 0.15
+  price_usd_per_m_out: 0.60
+
+# Fixed sampling params
+sampling:
+  seed: 42
+  temperature_final: 0.0       # final_sql (B0, B1, P1, A1, A2) - deterministic
+  temperature_generate: 0.7    # generate candidates (P1 stage 1 + A1 stage 1)
+  top_p: 1.0
+  max_tokens_final: 1536
+  max_tokens_generate: 2048
+
+# Pipeline params
+pipeline:
+  n_candidates: 6              # generate.py sinh đúng 6 candidates
+  bucket_target:               # 1-1-1
+    EASY: 1
+    NON_NESTED: 1
+    NESTED: 1
+  exec_timeout_sec: 10
+  near_dup_levenshtein_max: 0.85
+  near_dup_jaccard_trigram_max: 0.70
+  fallback_policy: "deterministic"    # khi bucket trống -> lấy bucket gần nhất theo quy tắc cố định
+
+# Rate limit + cost safeguards
+safeguards:
+  max_retries: 5
+  backoff_base_sec: 2
+  backoff_cap_sec: 60
+  rate_limit_reserve_pct: 0.10     # sleep khi remaining < 10%
+  max_spend_usd: 5.0               # hard cap toàn dự án v1
+  budget_usd_cap_per_run: 2.0      # hard cap per-run
+
+# Paths
+paths:
+  sqlite_db: "data/dataco_final.sqlite"
+  benchmark_raw: "data/benchmark_raw/test100_raw.jsonl"
+  benchmark_final: "data/benchmark_final/benchmark_final_v1.jsonl"
+  fixed_demos: "data/benchmark_final/fixed_demos_v1.jsonl"
+  artifacts_runs: "artifacts/runs"
+  artifacts_tables: "artifacts/tables"
+  artifacts_figures: "artifacts/figures"
+
+# Method definitions (reference; code đọc từ --method flag)
+methods:
+  B0:
+    description: "Zero-shot: schema + guardrails + question"
+    stages: ["final_sql"]
+    llm_calls_per_question: 1
+  B1:
+    description: "Fixed few-shot 1-1-1 từ fixed_demos_v1.jsonl"
+    stages: ["final_sql"]
+    llm_calls_per_question: 1
+  P1:
+    description: "Generated+Filtered+Relabeled+Selected 1-1-1"
+    stages: ["generate", "hard_filter", "relabel_difficulty", "select", "final_sql"]
+    llm_calls_per_question: 2
+  A1:
+    description: "Ablation - no hard filter, only parser fail-safe guard"
+    stages: ["generate", "parser_fail_safe", "relabel_difficulty", "select", "final_sql"]
+    llm_calls_per_question: 2
+    note: "Reuse P1 candidates khi cùng seed/prompt"
+  A2:
+    description: "Ablation - relaxed selection (first 3 pass filter, bỏ 1-1-1)"
+    stages: ["generate", "hard_filter", "relabel_difficulty", "select_relaxed", "final_sql"]
+    llm_calls_per_question: 2
+    note: "Reuse P1 candidates"

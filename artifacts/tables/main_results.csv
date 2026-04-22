@@ -1,0 +1,7 @@
+method,n_total,ex_overall,valid_sql_rate,ex_easy,ex_non_nested,ex_nested,n_calls,tokens_in_total,tokens_out_total,latency_avg_sec,run_dir
+B0,100,0.74,1.0,0.8857,0.6,0.8,100,340920,26646,1.5,artifacts\runs\main\B0\20260418T095737Z
+B1,100,0.75,1.0,0.9143,0.6,0.8,100,380436,27752,1.66,artifacts\runs\main\B1\20260418T100129Z
+P1,100,0.78,1.0,0.8857,0.7111,0.75,200,804080,192540,10.05,artifacts\runs\main\P1\20260418T100534Z
+A1,100,0.78,1.0,0.8857,0.6889,0.8,200,380923,27142,1.67,artifacts\runs\main\A1\20260418T102355Z
+A2,100,0.75,1.0,0.8571,0.6222,0.85,198,369123,29375,4.84,artifacts\runs\main\A2\20260418T102807Z
+A3,100,0.71,1.0,0.8571,0.5556,0.8,200,352436,180910,10.31,artifacts\runs\main\A3\20260418T103757Z

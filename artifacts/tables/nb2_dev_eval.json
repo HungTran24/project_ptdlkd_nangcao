@@ -1,0 +1,327 @@
+{
+  "benchmark": "dev_set_v1.jsonl",
+  "n_questions": 10,
+  "methods": {
+    "B0": {
+      "method": "B0",
+      "n_total": 10,
+      "ex": 0.6,
+      "valid_sql_rate": 1.0,
+      "n_correct": 6,
+      "n_valid": 10,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 4,
+          "correct": 4,
+          "ex": 1.0
+        },
+        "NON_NESTED": {
+          "n": 3,
+          "correct": 2,
+          "ex": 0.6666666666666666
+        },
+        "NESTED": {
+          "n": 3,
+          "correct": 0,
+          "ex": 0.0
+        }
+      },
+      "runtime": {
+        "n": 10,
+        "avg_latency_sec": 1.7,
+        "max_latency_sec": 3.73,
+        "avg_tokens_in": 2270,
+        "avg_tokens_out": 239,
+        "exec_ok_rate": 1.0,
+        "fallback_used": 0
+      },
+      "run_dir": "artifacts\\runs\\nb2_dev\\B0\\20260417T093222Z",
+      "per_question": [
+        {
+          "id": "D01",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D02",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D03",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D04",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D05",
+          "difficulty": "NON_NESTED",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D06",
+          "difficulty": "NON_NESTED",
+          "valid": true,
+          "correct": false,
+          "pred_error": null
+        },
+        {
+          "id": "D07",
+          "difficulty": "NON_NESTED",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D08",
+          "difficulty": "NESTED",
+          "valid": true,
+          "correct": false,
+          "pred_error": null
+        },
+        {
+          "id": "D09",
+          "difficulty": "NESTED",
+          "valid": true,
+          "correct": false,
+          "pred_error": null
+        },
+        {
+          "id": "D10",
+          "difficulty": "NESTED",
+          "valid": true,
+          "correct": false,
+          "pred_error": null
+        }
+      ]
+    },
+    "B1": {
+      "method": "B1",
+      "n_total": 10,
+      "ex": 0.7,
+      "valid_sql_rate": 1.0,
+      "n_correct": 7,
+      "n_valid": 10,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 4,
+          "correct": 4,
+          "ex": 1.0
+        },
+        "NON_NESTED": {
+          "n": 3,
+          "correct": 3,
+          "ex": 1.0
+        },
+        "NESTED": {
+          "n": 3,
+          "correct": 0,
+          "ex": 0.0
+        }
+      },
+      "runtime": {
+        "n": 10,
+        "avg_latency_sec": 1.67,
+        "max_latency_sec": 2.96,
+        "avg_tokens_in": 2558,
+        "avg_tokens_out": 247,
+        "exec_ok_rate": 1.0,
+        "fallback_used": 0
+      },
+      "run_dir": "artifacts\\runs\\nb2_dev\\B1\\20260417T093257Z",
+      "per_question": [
+        {
+          "id": "D01",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D02",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D03",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D04",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D05",
+          "difficulty": "NON_NESTED",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D06",
+          "difficulty": "NON_NESTED",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D07",
+          "difficulty": "NON_NESTED",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D08",
+          "difficulty": "NESTED",
+          "valid": true,
+          "correct": false,
+          "pred_error": null
+        },
+        {
+          "id": "D09",
+          "difficulty": "NESTED",
+          "valid": true,
+          "correct": false,
+          "pred_error": null
+        },
+        {
+          "id": "D10",
+          "difficulty": "NESTED",
+          "valid": true,
+          "correct": false,
+          "pred_error": null
+        }
+      ]
+    },
+    "P1": {
+      "method": "P1",
+      "n_total": 10,
+      "ex": 0.8,
+      "valid_sql_rate": 1.0,
+      "n_correct": 8,
+      "n_valid": 10,
+      "ex_by_difficulty": {
+        "EASY": {
+          "n": 4,
+          "correct": 4,
+          "ex": 1.0
+        },
+        "NON_NESTED": {
+          "n": 3,
+          "correct": 3,
+          "ex": 1.0
+        },
+        "NESTED": {
+          "n": 3,
+          "correct": 1,
+          "ex": 0.3333333333333333
+        }
+      },
+      "runtime": {
+        "n": 10,
+        "avg_latency_sec": 8.56,
+        "max_latency_sec": 18.17,
+        "avg_tokens_in": 5371,
+        "avg_tokens_out": 1794,
+        "exec_ok_rate": 1.0,
+        "fallback_used": 0
+      },
+      "run_dir": "artifacts\\runs\\nb2_dev\\P1\\20260417T093333Z",
+      "per_question": [
+        {
+          "id": "D01",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D02",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D03",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D04",
+          "difficulty": "EASY",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D05",
+          "difficulty": "NON_NESTED",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D06",
+          "difficulty": "NON_NESTED",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D07",
+          "difficulty": "NON_NESTED",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        },
+        {
+          "id": "D08",
+          "difficulty": "NESTED",
+          "valid": true,
+          "correct": false,
+          "pred_error": null
+        },
+        {
+          "id": "D09",
+          "difficulty": "NESTED",
+          "valid": true,
+          "correct": false,
+          "pred_error": null
+        },
+        {
+          "id": "D10",
+          "difficulty": "NESTED",
+          "valid": true,
+          "correct": true,
+          "pred_error": null
+        }
+      ]
+    }
+  }
+}
